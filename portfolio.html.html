@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Banoth Suman Naik | Political Strategist & Media Consultant</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-black: #050811;
+            --card-dark: #0c1222;
+            --royal-blue: #1d4ed8;
+            --electric-blue: #3b82f6;
+            --cyan-glow: #38bdf8;
+            --gold: #fbbf24;
+            --text-white: #f8fafc;
+            --text-muted: #94a3b8;
+            --border-blue: rgba(59, 130, 246, 0.25);
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; scroll-behavior: smooth; }
+        body { background-color: var(--bg-black); color: var(--text-white); line-height: 1.7; }
+
+        /* Navbar */
+        nav {
+            background: rgba(5, 8, 17, 0.92);
+            backdrop-filter: blur(10px);
+            padding: 16px 6%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid var(--border-blue);
+        }
+        .logo { font-weight: 800; font-size: 1.3rem; letter-spacing: 1.5px; color: #fff; }
+        .logo span { color: var(--electric-blue); }
+        .nav-links a { color: var(--text-muted); text-decoration: none; margin-left: 25px; font-size: 0.9rem; font-weight: 500; transition: 0.3s; }
+        .nav-links a:hover { color: var(--cyan-glow); }
+
+        /* Hero Section - Black & Royal Blue Glow */
+        .hero {
+            background: radial-gradient(circle at top right, #1e3a8a 0%, #091124 45%, #050811 100%);
+            padding: 90px 6% 80px;
+            text-align: center;
+            border-bottom: 1px solid var(--border-blue);
+        }
+        .agency-badge {
+            display: inline-block;
+            background: rgba(59, 130, 246, 0.15);
+            color: var(--cyan-glow);
+            border: 1px solid var(--electric-blue);
+            padding: 6px 18px;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            margin-bottom: 18px;
+        }
+        .hero h1 {
+            font-size: 3rem;
+            font-weight: 800;
+            letter-spacing: 1px;
+            margin-bottom: 12px;
+            background: linear-gradient(to right, #ffffff, #93c5fd);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .hero .tagline {
+            font-size: 1.2rem;
+            color: var(--electric-blue);
+            font-weight: 600;
+            margin-bottom: 18px;
+        }
+        .hero p {
+            max-width: 750px;
+            margin: 0 auto 32px;
+            color: var(--text-muted);
+            font-size: 1rem;
+        }
+        .btn-row { display: flex; justify-content: center; gap: 16px; flex-wrap: wrap; }
+        .btn-blue {
+            background: linear-gradient(135deg, #2563eb, #1d4ed8);
+            color: #fff;
+            padding: 13px 30px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            box-shadow: 0 4px 20px rgba(37, 99, 235, 0.45);
+            transition: 0.3s;
+        }
+        .btn-blue:hover { transform: translateY(-2px); box-shadow: 0 6px 25px rgba(56, 189, 248, 0.6); }
+        .btn-dark {
+            background: rgba(255, 255, 255, 0.05);
+            color: #fff;
+            border: 1px solid var(--border-blue);
+            padding: 13px 30px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+        .btn-dark:hover { border-color: var(--cyan-glow); background: rgba(59, 130, 246, 0.1); }
+
+        /* Stats Strip */
+        .stats-bar {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 20px;
+            max-width: 1100px;
+            margin: -35px auto 40px;
+            padding: 0 20px;
+        }
+        .stat-box {
+            background: var(--card-dark);
+            border: 1px solid var(--border-blue);
+            padding: 22px;
+            border-radius: 12px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+        }
+        .stat-box h3 { font-size: 1.8rem; color: var(--cyan-glow); font-weight: 800; }
+        .stat-box p { font-size: 0.85rem; color: var(--text-muted); margin-top: 4px; }
+
+        /* Main Container */
+        .container { max-width: 1100px; margin: 60px auto; padding: 0 20px; }
+        .sec-head { text-align: center; margin-bottom: 40px; }
+        .sec-head span { color: var(--electric-blue); font-size: 0.85rem; font-weight: 700; text-transform: uppercase; letter-spacing: 2px; }
+        .sec-head h2 { font-size: 2.1rem; color: #fff; margin-top: 5px; }
+
+        /* Services Grid */
+        .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 22px; }
+        .dark-card {
+            background: var(--card-dark);
+            border: 1px solid var(--border-blue);
+            padding: 28px;
+            border-radius: 14px;
+            transition: 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+        .dark-card::before {
+            content: "";
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 3px;
+            background: linear-gradient(90deg, var(--electric-blue), var(--cyan-glow));
+        }
+        .dark-card:hover { transform: translateY(-6px); border-color: var(--cyan-glow); box-shadow: 0 10px 30px rgba(29, 78, 216, 0.25); }
+        .dark-card h3 { color: #fff; font-size: 1.15rem; margin-bottom: 10px; }
+        .dark-card p { color: var(--text-muted); font-size: 0.92rem; }
+
+        /* Experience Timeline */
+        .timeline { border-left: 2px solid var(--electric-blue); padding-left: 25px; margin-left: 10px; }
+        .t-card {
+            background: var(--card-dark);
+            border: 1px solid var(--border-blue);
+            padding: 24px;
+            border-radius: 12px;
+            margin-bottom: 22px;
+            position: relative;
+        }
+        .t-card::before {
+            content: "";
+            position: absolute;
+            left: -33px; top: 28px;
+            width: 14px; height: 14px;
+            background: var(--cyan-glow);
+            border-radius: 50%;
+            box-shadow: 0 0 12px var(--cyan-glow);
+        }
+        .t-top { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 8px; }
+        .t-top h3 { color: #fff; font-size: 1.15rem; }
+        .t-badge { background: rgba(56, 189, 248, 0.15); color: var(--cyan-glow); padding: 4px 12px; border-radius: 20px; font-size: 0.8rem; font-weight: 600; }
+        .t-card p { color: var(--text-muted); font-size: 0.93rem; }
+
+        /* Skills */
+        .skills-flex { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+        .skill-chip {
+            background: rgba(29, 78, 216, 0.15);
+            border: 1px solid var(--electric-blue);
+            color: #e2e8f0;
+            padding: 9px 20px;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+
+        /* Footer */
+        footer {
+            background: #03050c;
+            border-top: 1px solid var(--border-blue);
+            padding: 60px 20px 30px;
+            text-align: center;
+            margin-top: 70px;
+        }
+        footer h2 { font-size: 1.9rem; margin-bottom: 10px; }
+        footer p { color: var(--text-muted); margin-bottom: 25px; }
+        .f-links { display: flex; justify-content: center; gap: 15px; flex-wrap: wrap; margin-bottom: 35px; }
+        .f-links a {
+            background: var(--card-dark);
+            border: 1px solid var(--border-blue);
+            color: #fff;
+            padding: 11px 22px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: 0.3s;
+        }
+        .f-links a:hover { border-color: var(--cyan-glow); color: var(--cyan-glow); }
+        .copy { color: #64748b; font-size: 0.85rem; border-top: 1px solid rgba(255,255,255,0.06); padding-top: 20px; }
+
+        @media (max-width: 600px) {
+            .hero h1 { font-size: 2.1rem; }
+            .nav-links { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+<nav>
+    <div class="logo">SUMAN <span>NAIK</span></div>
+    <div class="nav-links">
+        <a href="#about">About</a>
+        <a href="#services">Services</a>
+        <a href="#experience">Experience</a>
+        <a href="#skills">Toolkit</a>
+        <a href="#contact">Contact</a>
+    </div>
+</nav>
+
+<section class="hero" id="about">
+    <div class="agency-badge">FOUNDER & MD – NEXGEN DIGITAL PR</div>
+    <h1>BANOTH SUMAN NAIK</h1>
+    <div class="tagline">Political Strategist | Media Consultant | Political & Social Media PRO</div>
+    <p>4+ years of proven field & digital campaign leadership across Telangana and Andhra Pradesh. Specializing in MLA/MP public image management, election strategy, voter data analytics, and grassroots booth operations.</p>
+    <div class="btn-row">
+        <a href="https://wa.me/917288851674" target="_blank" class="btn-blue">💬 Connect on WhatsApp</a>
+        <a href="tel:+917288851674" class="btn-dark">📞 +91 72888 51674</a>
+    </div>
+</section>
+
+<div class="stats-bar">
+    <div class="stat-box">
+        <h3>4+ Years</h3>
+        <p>Political & Media Experience</p>
+    </div>
+    <div class="stat-box">
+        <h3>TS & AP</h3>
+        <p>Multi-State Campaign Reach</p>
+    </div>
+    <div class="stat-box">
+        <h3>I-PAC</h3>
+        <p>Ex-Ground Team Lead</p>
+    </div>
+    <div class="stat-box">
+        <h3>360° PR</h3>
+        <p>Digital & Grassroots Strategy</p>
+    </div>
+</div>
+
+<div class="container" id="services">
+    <div class="sec-head">
+        <span>What I Deliver</span>
+        <h2>Core Services & Expertise</h2>
+    </div>
+    <div class="grid-4">
+        <div class="dark-card">
+            <h3>Political Strategy</h3>
+            <p>Constituency election planning, voter data management, and ground intelligence reporting.</p>
+        </div>
+        <div class="dark-card">
+            <h3>Political PR & Media</h3>
+            <p>Leadership image building, press notes, media relations, and rapid crisis management.</p>
+        </div>
+        <div class="dark-card">
+            <h3>Digital Branding</h3>
+            <p>Social media account management, viral reels, campaign posters, and Meta/Google ads.</p>
+        </div>
+        <div class="dark-card">
+            <h3>Grassroots Operations</h3>
+            <p>Ward & booth-level team coordination, field surveys, and public grievance tracking.</p>
+        </div>
+    </div>
+</div>
+
+<div class="container" id="experience">
+    <div class="sec-head">
+        <span>Proven Track Record</span>
+        <h2>Career Milestones</h2>
+    </div>
+    <div class="timeline">
+        <div class="t-card">
+            <div class="t-top">
+                <h3>Founder & Managing Director – NexGen Digital PR</h3>
+                <span class="t-badge">Hyderabad | Present</span>
+            </div>
+            <p>Leading a full-service digital PR and political branding agency catering to public representatives, political leaders, and brands.</p>
+        </div>
+        <div class="t-card">
+            <div class="t-top">
+                <h3>Political & Social Media PRO – Elected MLA Office & MP Team</h3>
+                <span class="t-badge">Kakinada, AP | 2022 – 2026</span>
+            </div>
+            <p>Managed leadership communication, media relations, constituency outreach, and digital political branding campaigns.</p>
+        </div>
+        <div class="t-card">
+            <div class="t-top">
+                <h3>Municipal Campaign Strategist & PRO – Shadnagar Municipality</h3>
+                <span class="t-badge">Telangana | 2026</span>
+            </div>
+            <p>Designed municipal election strategy, coordinated ward-level teams, and executed candidate publicity campaigns.</p>
+        </div>
+        <div class="t-card">
+            <div class="t-top">
+                <h3>Ground Team Lead (Field Survey) – I-PAC</h3>
+                <span class="t-badge">6 Months</span>
+            </div>
+            <p>Led constituency and municipal field survey operations, voter data collection, and political research teams.</p>
+        </div>
+        <div class="t-card">
+            <div class="t-top">
+                <h3>Political & Social Media PRO – Rastra Rajneeti Strategies</h3>
+                <span class="t-badge">4 Years | Certificate of Excellence</span>
+            </div>
+            <p>Managed online reputation, digital campaigns, and media strategy; awarded Certificate of Excellence for top performance.</p>
+        </div>
+        <div class="t-card">
+            <div class="t-top">
+                <h3>Executive Secretary & Office Admin In-Charge – MLA Candidate Office</h3>
+                <span class="t-badge">Telangana | 2019 – 2020</span>
+            </div>
+            <p>Managed camp office administration, public grievances, tour schedules, and official leadership communication.</p>
+        </div>
+    </div>
+</div>
+
+<div class="container" id="skills">
+    <div class="sec-head">
+        <span>Capabilities</span>
+        <h2>Technical & Creative Toolkit</h2>
+    </div>
+    <div class="skills-flex">
+        <div class="skill-chip">B.Tech (CSE)</div>
+        <div class="skill-chip">Voter Data Analytics</div>
+        <div class="skill-chip">Advanced MS Excel</div>
+        <div class="skill-chip">Meta & Google Ads</div>
+        <div class="skill-chip">Video Editing (CapCut)</div>
+        <div class="skill-chip">Poster Design (SCRL)</div>
+        <div class="skill-chip">AI Content (Leonardo.ai)</div>
+        <div class="skill-chip">Telugu • Hindi • English</div>
+    </div>
+</div>
+
+<footer id="contact">
+    <h2>Ready to Build a Winning Strategy?</h2>
+    <p>Hyderabad & Jangaon, Telangana | Andhra Pradesh</p>
+    <div class="f-links">
+        <a href="tel:+917288851674">📞 +91 72888 51674</a>
+        <a href="mailto:Sumanmedia.co19@gmail.com">✉️ Sumanmedia.co19@gmail.com</a>
+        <a href="https://instagram.com/sumansayss" target="_blank">📱 @sumansayss</a>
+        <a href="https://instagram.com/nexgendigitalpr.in" target="_blank">🏢 @nexgendigitalpr.in</a>
+    </div>
+    <div class="copy">
+        © 2026 Banoth Suman Naik | NexGen Digital PR. All Rights Reserved.
+    </div>
+</footer>
+
+</body>
+</html>
